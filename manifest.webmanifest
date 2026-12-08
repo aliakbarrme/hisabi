@@ -1,0 +1,18 @@
+{
+  "name": "Hisabi — হিসাবি",
+  "short_name": "Hisabi",
+  "description": "Bangla/English monthly expense tracker. Your data stays on your phone.",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a4161a",
+  "theme_color": "#a4161a",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
