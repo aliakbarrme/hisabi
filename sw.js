@@ -1,6 +1,6 @@
 // Hisabi offline cache. Bump VERSION when you change files.
-const VERSION = 'hisabi-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'hisabi-v2';
+const SHELL = ['./', 'index.html', 'runtime.js', 'words.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
