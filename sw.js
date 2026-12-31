@@ -1,5 +1,5 @@
 // Hisabi offline cache. Bump VERSION when you change files.
-const VERSION = 'hisabi-v5';
+const VERSION = 'hisabi-v6';
 const SHELL = ['./', 'index.html', 'runtime.js', 'words.js', 'cats.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
       const copy = res.clone();
       caches.open(VERSION).then(c => c.put(req, copy));
       return res;
-    }).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
   } else if (/fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com/.test(url.host)) {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
       const copy = res.clone();
