@@ -17,7 +17,7 @@ Once installed, Hisabi opens like a normal app and works offline.
 
 ## Features
 
-- **Monthly salary credit.** The default is ৳40,000 and you can change it.
+- **Monthly salary credit.** The default is ৳40,000 and you can change it. Salary can come in parts: tap **+ Add more money** any time in the month for the rest of it, a bonus or other income.
 - **Voice or text entry.** Use the 🎤 button, or type several items at once. Clear entries save straight away with an Undo; unclear ones ask you first. "গতকাল/yesterday" dates an item to the day before. "বেতন পেলাম 5000" is recorded as income.
 - **13 categories** (Food, Groceries, Rent, Transport, Bills, Family, Health…) with progress bars.
 - **Today's limit and forecast.** Shows how much you can still spend today, and about how much will be left at month end.
