@@ -25,6 +25,9 @@ Once installed, Hisabi opens like a normal app and works offline.
 - **Two warnings.** A yellow alert at ৳10,000 and a red one at ৳5,000. You can change both.
 - **Automatic new month.** A leftover balance is added to the new month. A shortfall is subtracted from it.
 - **Month-end report.** You get savings tips and a full PDF that you can download or share to Google Drive or WhatsApp.
+- **Weekly review of extra spending.** Tap any expense to mark it as “extra” (something you could have done without) and it stays highlighted in yellow. With AI on, one tap lets the agent check the week and mark them for you, with a short reason and tips. The ledger can show only extra spending.
+- **Yearly savings goal.** Set this year's goal in Settings. Home shows how far you've got, whether you're on track, how much to save each month, and last year's total savings.
+- **Fresh start.** Settings can delete all records from earlier years (a JSON backup downloads first).
 - **6-month review.** Shows which month went over budget and which category caused it.
 - **Bangla / English switch.** Shows ৳ in Bangla and Tk in English.
 - **Your own app name and photo,** with round crop, zoom and rotate.

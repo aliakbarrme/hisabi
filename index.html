@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#a4161a">
+<meta name="theme-color" content="#a4161a" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#8a1216" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -63,7 +63,7 @@ main>section{display:grid;gap:14px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .link{background:none;color:var(--neg);padding:0 4px;min-height:36px;font-size:15px}
 .warn{background:var(--gold);color:#1c1416;border-radius:14px;padding:12px 16px;font-weight:600;font-size:15px}
-.warn.danger{background:#d7263d;color:#fff}
+.warn.danger{background:var(--red);color:#fff}
 .note{border-radius:14px;padding:12px 16px;background:var(--soft);font-size:15px}
 .carry{font-size:15px;color:var(--mute)}
 .credit{display:flex;gap:8px;align-items:center}.credit input{flex:1 1 0}
@@ -142,6 +142,15 @@ nav #addBtn svg{width:30px;height:30px}
 .toast button{min-height:36px;background:transparent;color:light-dark(#ffc24a,#8a5a00);padding:0 6px;white-space:nowrap}
 .cropc{width:min(280px,80vw);height:auto;aspect-ratio:1;justify-self:center;border-radius:12px;touch-action:none;cursor:grab;background:#000}
 .zoomr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}.zoomr input{min-height:auto;padding:0;accent-color:var(--red)}
+/* extra (unneeded) spending: marigold, the app's one warning colour */
+.tx.ex{background:color-mix(in srgb,var(--gold) 13%,var(--paper));box-shadow:inset 3px 0 0 var(--gold);padding-left:10px;padding-right:8px;border-radius:12px}
+.tx.ex+.tx,.tx+.tx.ex{border-top-color:transparent}
+.tx.ex .t{color:light-dark(#8a5a00,#ffc24a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.why{background:color-mix(in srgb,var(--gold) 13%,var(--paper));border-radius:12px;padding:10px 12px;font-size:15px}
+.ybar{height:10px;border-radius:8px;background:var(--soft);overflow:hidden}.ybar i{display:block;height:100%;border-radius:8px;background:var(--ok);transition:width .5s ease}.ybar.behind i{background:var(--gold)}
+.ybig{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ybig b{font-size:26px;line-height:1.2}.ybig span{color:var(--mute);font-size:15px}
+.yline{font-size:15px}.yline.mute{font-size:14px}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wk div{font-size:14px;color:var(--mute)}.wk b{display:block;font-size:20px;color:var(--ink)}.wk .gx b{color:light-dark(#8a5a00,#ffc24a)}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -168,6 +177,7 @@ nav #addBtn svg{width:30px;height:30px}
       <p class="carry hide" id="carryInfo"></p>
       <div class="credit"><span id="curSym">৳</span><input id="creditAmt" type="number" inputmode="numeric" min="0" aria-label="৳"><button class="btn-red" id="creditBtn" data-i="creditBtn"></button></div>
     </div>
+    <div class="card hide" id="yearCard"></div>
     <div class="card">
       <div class="hd"><h2 data-i="recentH"></h2><button class="link hide" id="seeAll" data-i="seeAll"></button></div>
       <div id="recent"></div>
@@ -184,6 +194,7 @@ nav #addBtn svg{width:30px;height:30px}
       <div class="kpis"><div><span data-i="kIn"></span><b class="num" id="kIn"></b></div><div><span data-i="kOut"></span><b class="num" id="kOut"></b></div><div><span data-i="kSaved"></span><b class="num" id="kSaved"></b></div></div>
       <p class="fore hide" id="fore"></p>
     </div>
+    <div class="card hide" id="weekCard"></div>
     <div class="card" id="catCard"><h2 data-i="catsH"></h2><div class="cats" id="cats"></div></div>
     <div class="card" id="repCard">
       <h2 data-i="repH"></h2>
@@ -206,6 +217,7 @@ nav #addBtn svg{width:30px;height:30px}
       <div class="set"><label for="sSalary" data-i="sSalary"></label><input id="sSalary" type="number" inputmode="numeric" min="0"></div>
       <div class="set"><label for="sWarn" data-i="sWarn"></label><input id="sWarn" type="number" inputmode="numeric" min="0"></div>
       <div class="set"><label for="sDanger" data-i="sDanger"></label><input id="sDanger" type="number" inputmode="numeric" min="0"></div>
+      <div class="set"><label for="sGoal" id="sGoalL"></label><input id="sGoal" type="number" inputmode="numeric" min="0"></div>
       <button class="btn-red" id="sSave" data-i="save"></button>
     </div>
     <div class="card"><div class="set"><span data-i="sLang"></span><div class="lang" role="group" aria-label="Language / ভাষা"><button data-lang="bn" aria-pressed="true">বাংলা</button><button data-lang="en" aria-pressed="false">English</button></div></div></div>
@@ -213,6 +225,7 @@ nav #addBtn svg{width:30px;height:30px}
       <h2 data-i="backupH"></h2>
       <p class="mute" id="privacy"></p>
       <div class="btns"><button id="jsonBtn" class="hide" data-i="json"></button><label class="filebtn phone" style="flex:1 1 auto"><span data-i="importBtn"></span><input type="file" id="importIn" accept="application/json,.json"></label></div>
+      <p class="mute phone" id="clearHint"></p><button class="phone" id="clearOld"></button>
     </div>
     <div class="card phone"><details class="aibox"><summary><span data-i="aiH"></span><span class="mute" id="aiState"></span></summary>
       <p class="mute" data-i="aiSub"></p>
