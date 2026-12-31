@@ -44,6 +44,7 @@ Hisabi has no server and no login. Everything is saved in your browser's storage
 index.html            the page and its styles (no build step)
 app.js                the app itself
 words.js              all Bangla and English text
+cats.js               spending categories, keywords and icons
 runtime.js            on-phone storage, voice, downloads, optional Gemini
 manifest.webmanifest  install info (name, icon, colours)
 sw.js                 offline cache
