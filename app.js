@@ -1,24 +1,6 @@
 {
 /* ---------- words ---------- */
-const CATS=[
- {k:'food',bn:'খাবার',en:'Food',c:'#e4572e',kw:['khabar','khawa','lunch','dinner','breakfast','nasta','nashta','cha','tea','coffee','biriyani','biryani','restaurant','snack','snacks','pizza','burger','juice','pani','water','food','খাবার','খাওয়া','নাস্তা','চা','কফি','দুপুর','দুপুরের','রাতের','বিরিয়ানি','পানি','ভাত','bhat','vat','singara','সিঙ্গারা','samosa','সমুচা','বিস্কুট','biscuit','cake','কেক']},
- {k:'bazar',bn:'বাজার',en:'Groceries',c:'#f29e4c',kw:['bazar','bazaar','grocery','groceries','chal','rice','dal','tel','oil','mach','mangsho','sobji','shobji','vegetables','dim','egg','eggs','fish','meat','murgi','chicken','dudh','milk','বাজার','চাল','ডাল','তেল','মাছ','মাংস','সবজি','ডিম','মুরগি','দুধ','আলু','alu','potato','পেঁয়াজ','peyaj','onion','fruit','fol','ফল','চিনি','sugar','লবণ','মসলা']},
- {k:'rent',bn:'বাসা ভাড়া',en:'House rent',c:'#8338ec',kw:['basa','house rent','rent','বাসা']},
- {k:'transport',bn:'যাতায়াত',en:'Transport',c:'#2a9d8f',kw:['rickshaw','riksha','rikshaw','bus','cng','uber','pathao','train','fuel','petrol','octane','bike','auto','launch','taxi','গাড়ি','রিকশা','বাস','সিএনজি','ট্রেন','যাতায়াত','ভাড়া','অটো','উবার','পাঠাও','toll','টোল','parking','তেল ভরা']},
- {k:'bills',bn:'বিল ও রিচার্জ',en:'Bills & recharge',c:'#3a86ff',kw:['bill','current','electricity','biddut','gas','wifi','internet','net','recharge','mobile','flexi','বিল','বিদ্যুৎ','গ্যাস','ইন্টারনেট','রিচার্জ','মোবাইল']},
- {k:'family',bn:'পরিবার',en:'Family',c:'#ff006e',kw:['family','abba','amma','baba','ammu','abbu','bou','wife','baby','meye','chele','mother','father','বাড়ি','পরিবার','আব্বা','আম্মা','আম্মার','বাবা','মা','বউ','মেয়ে','ছেলে']},
- {k:'health',bn:'স্বাস্থ্য',en:'Health',c:'#06a77d',kw:['medicine','oshud','osud','oshudh','doctor','hospital','pharmacy','test','ওষুধ','ডাক্তার','হাসপাতাল']},
- {k:'edu',bn:'শিক্ষা',en:'Education',c:'#118ab2',kw:['book','books','boi','course','school','fee','tuition','class','বই','কোর্স','স্কুল','টিউশন']},
- {k:'shopping',bn:'কেনাকাটা',en:'Shopping',c:'#c9184a',kw:['shopping','jama','shirt','pant','dress','shoe','shoes','juta','kapor','panjabi','daraz','gadget','কেনাকাটা','জামা','কাপড়','জুতা','পাঞ্জাবি']},
- {k:'fun',bn:'বিনোদন',en:'Entertainment',c:'#d99a00',kw:['movie','cinema','ghora','tour','trip','netflix','game','বিনোদন','ঘোরা','সিনেমা']},
- {k:'work',bn:'কাজ/ব্যবসা',en:'Work/Business',c:'#3d5a80',kw:['domain','hosting','server','office','client','software','subscription','claude','chatgpt','figma','canva','ads','boost','হোস্টিং','ডোমেইন','অফিস']},
- {k:'gift',bn:'দান/উপহার',en:'Charity/Gifts',c:'#9c6644',kw:['dan','sadaqa','sadaka','gift','zakat','dawat','mosjid','charity','মসজিদ','দান','উপহার','সদকা']},
- {k:'other',bn:'অন্যান্য',en:'Other',c:'#8d99ae',kw:[]}
-];
 const PHONE=!!window.HISABI_STANDALONE; /* the installable phone edition; otherwise the Claude edition */
-const ICON={"food":'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 7v3h3zM17 13v8"/>',"bazar":'<path d="M4 9h16l-2 11H6zM8 9l4-6 4 6"/>',"rent":'<path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/>',"transport":'<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17v3M16 17v3"/>',"bills":'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',"family":'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 15c3 0 5 2 5 5"/>',"health":'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',"edu":'<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/>',"shopping":'<path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 3-7 3-8 0z"/>',"fun":'<path d="M4 8a2 2 0 0 0 0 0v3a2 2 0 0 1 0 4v3h16v-3a2 2 0 0 1 0-4V8zM14 8v10"/>',"work":'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',"gift":'<rect x="4" y="10" width="16" height="10" rx="1"/><path d="M12 10v10M3 10h18M12 10C8 10 6 4 9 4s3 6 3 6 0-6 3-6 1 6-3 6"/>',"other":'<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>',"in":'<path d="M12 4v13M6 11l6 6 6-6M5 21h14"/>'};
-const icon=(k,c)=>`<span class="ic" style="--c:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||ICON.other}</svg></span>`;
-const CAT=Object.fromEntries(CATS.map(c=>[c.k,c]));
 const MON={bn:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -43,7 +25,7 @@ const fmtTime=at=>new Date(at).toLocaleTimeString('en-US',{hour:'numeric',minute
 
 let db=null,sample=null,downloads=null,mcp=null,dict=null;
 let settings={salary:40000,warnAt:10000,dangerAt:5000,appName:'',photo:'',lang:''};
-let months={},loaded=false,seen=false;
+let months={},reviews={},loaded=false,seen=false;
 let thisYm=ymOf(new Date()),viewYm=thisYm;
 let pending=[],filterCat='',q='',autoDone=false,allRows=false;
 let ready=false,settingsReady=false;
@@ -59,6 +41,12 @@ function M(ym){return months[ym]||{ym,credits:[],items:[]}}
 function totals(ym){const m=M(ym),cr=m.credits||[];const inc=sum(cr,x=>x.amt),carry=sum(cr.filter(x=>x.carry),x=>x.amt),out=sum(m.items,x=>x.amt);return{inc,carry,earn:inc-carry,out,bal:inc-out,saved:inc-carry-out}}
 function catTotals(ym){const o={};for(const it of M(ym).items||[])o[it.cat]=(o[it.cat]||0)+(+it.amt||0);return Object.entries(o).sort((a,b)=>b[1]-a[1])}
 const hasData=ym=>!!months[ym]&&((months[ym].items||[]).length||(months[ym].credits||[]).length);
+const isExtra=it=>!!(it&&it.extra)&&!it.extraOk;
+/* the week runs Saturday to Friday, as the weekly review does */
+function weekStart(d){const s=new Date(d.getFullYear(),d.getMonth(),d.getDate());s.setDate(s.getDate()-((s.getDay()+1)%7));return s}
+const yearOf=ym=>+ym.slice(0,4);
+/* a month's saving counts once the month is over; the running month is shown apart */
+function yearSaved(y,before){let s=0,any=false;for(const ym of Object.keys(months))if(yearOf(ym)===y&&hasData(ym)&&(!before||ym<before)){s+=totals(ym).saved;any=true}return{saved:s,any}}
 let wq=Promise.resolve();
 const busy={},dirty=new Set(); /* months still being written, or whose write failed: the local copy wins until saved */
 function push(ym){
@@ -293,6 +281,7 @@ function openSheet(kind,id){
    <input id="eNote" value="${esc(it.note)}" aria-label="${esc(t('note'))}"><input id="eAmt" type="number" inputmode="numeric" value="${esc(it.amt)}" aria-label="${esc(t('amount'))}">
    ${kind==='in'?'':`<select id="eCat" aria-label="${esc(t('category'))}">${CATS.map(x=>`<option value="${x.k}"${x.k===it.cat?' selected':''}>${esc(x[lang])}</option>`).join('')}</select>`}
    <label class="set"><span>${esc(t('date'))}</span><input id="eDate" type="date" value="${dayStr(new Date(it.at))}" min="${ym}-01" max="${ym===thisYm?dayStr(new Date()):ym+'-'+dim(ym)}"></label>
+   ${kind==='in'?'':(isExtra(it)?`<p class="why">${esc(it.extra.why?t('extraWhy',{w:it.extra.why}):t('extraMine'))}</p>`:'')+`<button id="eExtra">${esc(t(isExtra(it)?'unmarkExtra':'markExtra'))}</button>`}
    <div class="erow"><button class="btn-red grow" id="eSave">${esc(t('save'))}</button><button id="eDel">${esc(t('del'))}</button><button id="eX">${esc(t('close'))}</button></div></div>`;
   document.body.append(sh);
   const close=()=>sh.remove();
@@ -301,6 +290,11 @@ function openSheet(kind,id){
     const de=sh.querySelector('#eDate'),nd=de.value&&de.checkValidity()&&de.value!==dayStr(new Date(it.at))?+de.value.slice(8):0;
     const note=sh.querySelector('#eNote').value.trim(),cat=sh.querySelector('#eCat')?.value;
     saveMonth(ym,mm=>{const a=kind==='in'?mm.credits:mm.items,x=a.find(y=>y.id===id);if(x){x.amt=amt;x.note=note||x.note;if(cat)x.cat=cat;if(nd){const d=new Date(x.at);d.setDate(nd);x.at=d.getTime();mm.items.sort((p,q)=>q.at-p.at)}}});close()};
+  const xb=sh.querySelector('#eExtra');
+  if(xb)xb.onclick=()=>{const was=isExtra(it);
+    saveMonth(ym,mm=>{const x=mm.items.find(y=>y.id===id);if(!x)return false;
+      if(was)x.extraOk=true;else{x.extra={...(x.extra&&x.extra.by==='agent'?x.extra:{}),by:x.extra&&x.extra.by==='agent'?'agent':'me',at:Date.now()};delete x.extraOk}});
+    close();toast(t(was?'unmarkedToast':'markedToast'))};
   sh.querySelector('#eDel').onclick=()=>{const copy=clone(it);
     saveMonth(ym,mm=>{if(kind==='in')mm.credits=mm.credits.filter(y=>y.id!==id);else mm.items=mm.items.filter(y=>y.id!==id)});close();
     toast(t('deleted'),t('undo'),()=>saveMonth(ym,mm=>{(kind==='in'?mm.credits:mm.items).push(copy);mm.items.sort((a,b)=>b.at-a.at)}))};
@@ -326,7 +320,8 @@ function setLang(l,persist){
   $('addBtn').setAttribute('aria-label',t('entryH'));$('addX').setAttribute('aria-label',t('close'));
   $('repHint').textContent=t('repHint');$('privacy').textContent=t('privacy');
   $('pick').innerHTML=CATS.filter(c=>c.k!=='other').map(c=>`<button data-c="${c.k}">${icon(c.k,c.c)}<span>${esc(c[lang])}</span></button>`).join('');
-  $('catFilter').innerHTML=`<option value="">${esc(t('allCats'))}</option>`+CATS.map(c=>`<option value="${c.k}"${c.k===filterCat?' selected':''}>${esc(c[lang])}</option>`).join('');
+  $('catFilter').innerHTML=`<option value="">${esc(t('allCats'))}</option><option value="!extra"${filterCat==='!extra'?' selected':''}>${esc(t('onlyExtra'))}</option>`+CATS.map(c=>`<option value="${c.k}"${c.k===filterCat?' selected':''}>${esc(c[lang])}</option>`).join('');
+  $('sGoalL').textContent=t('sGoal',{y:new Date().getFullYear()});$('clearOld').textContent=t('clearOldBtn',{y:new Date().getFullYear()});$('clearHint').textContent=t('clearHint');
   $('micBtn').setAttribute('aria-label',t(listening?'micStop':'mic'));$('micBtn').title=t('mic');
   if(persist){settings.lang=l;if(db&&settingsReady)db.doc('app/settings').update({lang:l}).catch(()=>{})}
   paintIdentity();renderPrev();render();
@@ -374,14 +369,29 @@ function openCrop(img){
   draw();
 }
 $('sPhotoX').onclick=()=>{draftPhoto='';paintIdentity()};
-function paintSettings(){$('sSalary').value=settings.salary;$('sWarn').value=settings.warnAt;$('sDanger').value=settings.dangerAt;$('sName').value=settings.appName||'';paintIdentity()}
+function paintSettings(){const g=(settings.goals||{})[new Date().getFullYear()];$('sGoal').value=g>0?g:'';$('sSalary').value=settings.salary;$('sWarn').value=settings.warnAt;$('sDanger').value=settings.dangerAt;$('sName').value=settings.appName||'';paintIdentity()}
 $('sSave').onclick=async()=>{
   if(db&&!settingsReady){toast(t('loading'));return}
   const n=(id,d)=>{const v=$(id).value;return v===''||!(+v>=0)?d:Math.round(+v)};
   const warnAt=n('sWarn',settings.warnAt);
-  settings={...settings,salary:n('sSalary',settings.salary),warnAt,dangerAt:Math.min(warnAt,n('sDanger',settings.dangerAt)),appName:$('sName').value.trim().slice(0,30),photo:draftPhoto??settings.photo,lang};
+  const yr=new Date().getFullYear(),gv=$('sGoal').value,goals={...(settings.goals||{})};
+  if(gv===''||!(+gv>0))delete goals[yr];else goals[yr]=Math.round(+gv);
+  settings={...settings,goals,salary:n('sSalary',settings.salary),warnAt,dangerAt:Math.min(warnAt,n('sDanger',settings.dangerAt)),appName:$('sName').value.trim().slice(0,30),photo:draftPhoto??settings.photo,lang};
   draftPhoto=null;$('creditAmt').value='';paintSettings();render();
   try{if(db)await db.doc('app/settings').set(clone(settings));toast(t('setSaved'))}catch(e){toast(t('saveFail'))}};
+let clearArm=0;
+$('clearOld').onclick=async()=>{
+  const y=new Date().getFullYear(),old=Object.keys(months).filter(k=>yearOf(k)<y);
+  if(!old.length){toast(t('clearNone',{y}));return}
+  if(Date.now()-clearArm>5000){clearArm=Date.now();$('clearOld').textContent=t('clearSure');setTimeout(()=>{$('clearOld').textContent=t('clearOldBtn',{y})},5000);return}
+  clearArm=0;
+  try{if(downloads)await downloads.save({filename:'hisabi-backup-before-'+y+'.json',data:JSON.stringify({app:'hisabi',version:1,settings,months},null,1)})}catch(e){}
+  for(const k of old){delete months[k];await db.doc('months/'+k).delete().catch(()=>{})}
+  const cur=months[thisYm];
+  if(cur&&(cur.credits||[]).some(c=>c.carry&&c.from&&yearOf(c.from)<y))await saveMonth(thisYm,m=>{m.credits=m.credits.filter(c=>!(c.carry&&c.from&&yearOf(c.from)<y))});
+  if(viewYm<thisYm)viewYm=thisYm;
+  $('clearOld').textContent=t('clearOldBtn',{y});render();toast(t('clearDone',{y:y-1}));
+};
 $('jsonBtn').onclick=async()=>{if(!downloads)return;try{await downloads.save({filename:'hisabi-backup-'+thisYm+'.json',data:JSON.stringify({app:'hisabi',version:1,settings,months},null,1)})}catch(e){}};
 
 /* ---------- render ---------- */
@@ -393,7 +403,7 @@ function render(){
   $('balLabel').textContent=ymName(ym)+(live?' · '+t('dLeft',{n:daysLeft}):'');paintHead();
   if(PHONE&&isNow&&now.getDate()===dim(ym)&&now.getHours()>=22&&!m.report&&(m.items||[]).length&&loaded&&!autoDone){autoDone=true;setTimeout(()=>makeReport(ym,true).then(()=>toast(t('autoRep'))),0)}
   status(dbNote);
-  if(!seen){$('catCard').classList.add('hide');$('repCard').classList.add('hide');$('sixCard').classList.add('hide');$('recent').innerHTML=$('list').innerHTML=`<div class="empty">${esc(t('loading'))}</div>`;return}
+  if(!seen){$('yearCard').classList.add('hide');$('weekCard').classList.add('hide');$('catCard').classList.add('hide');$('repCard').classList.add('hide');$('sixCard').classList.add('hide');$('recent').innerHTML=$('list').innerHTML=`<div class="empty">${esc(t('loading'))}</div>`;return}
   $('bal').innerHTML=(T.bal<0?'−':'')+'<small>'+esc(cur().trim())+'</small>'+esc(Math.round(Math.abs(T.bal)).toLocaleString('en-IN'));
   $('stIn').textContent=tk(T.inc);$('stOut').textContent=tk(T.out);
   $('kIn').textContent=tk(T.earn);$('kOut').textContent=tk(T.out);$('kSaved').textContent=tk(T.saved);$('kSaved').style.color=T.saved<0?'var(--neg)':'var(--ok)';
@@ -415,7 +425,7 @@ function render(){
   $('carryInfo').classList.toggle('hide',!cc);
   if(cc)$('carryInfo').textContent=cc.amt>=0?t('carryInfoP',{x:tk(cc.amt),p:ymName(cc.from||prevYm(ym))}):t('carryInfoM',{x:tk(-cc.amt),p:ymName(cc.from||prevYm(ym))});
   $('repCard').classList.toggle('hide',!hasData(ym)||(live&&!m.report&&now.getDate()<25));
-  renderChips();renderCats();renderRecent();renderList();renderReport();renderSix();
+  renderChips();renderYear();renderWeek();renderCats();renderRecent();renderList();renderReport();renderSix();
 }
 /* month-end guess from everyday spending; rent and bills come once, so they don't set the pace */
 function forecast(m,T,now,daysLeft){
@@ -440,7 +450,8 @@ function daysHTML(rows,all){
     const name=key===dayStr(now)?t('todayW'):key===dayStr(y)?t('ydayW'):d.getDate()+' '+MON[lang][d.getMonth()]+', '+wd;
     return `<div class="day"><div class="dayh"><span>${esc(name)}</span><span class="num">${cnt[key]>1?esc(tk(tot[key])):''}</span></div>`+
     rs.map(r=>{const isIn=r.k==='in',c=CAT[r.cat]||CAT.other,neg=isIn&&r.amt<0;
-      return `<button class="tx${isIn?(neg?' neg':' in'):''}" data-k="${r.k}" data-id="${esc(r.id)}">${icon(isIn?'in':c.k,isIn?(neg?'var(--neg)':'var(--ok)'):c.c)}<span><span class="n">${esc(isIn?creditLabel(r):r.note)}</span><span class="t">${esc(isIn?t('incomeCat'):norm(r.note)===norm(c[lang])?fmtTime(r.at):c[lang])}</span></span><span class="a num">${isIn&&!neg?'+':''}${esc(tk(r.amt))}</span></button>`}).join('')+'</div>'}).join('');
+      const ex=!isIn&&isExtra(r),sub=isIn?t('incomeCat'):norm(r.note)===norm(c[lang])?fmtTime(r.at):c[lang];
+      return `<button class="tx${isIn?(neg?' neg':' in'):''}${ex?' ex':''}" data-k="${r.k}" data-id="${esc(r.id)}">${icon(isIn?'in':c.k,isIn?(neg?'var(--neg)':'var(--ok)'):c.c)}<span><span class="n">${esc(isIn?creditLabel(r):r.note)}</span><span class="t">${esc(ex?'⚑ '+t('extraTag')+' · '+(r.extra.why||sub):sub)}</span></span><span class="a num">${isIn&&!neg?'+':''}${esc(tk(r.amt))}</span></button>`}).join('')+'</div>'}).join('');
 }
 function renderRecent(){
   const all=allRowsOf(viewYm);
@@ -449,12 +460,71 @@ function renderRecent(){
 }
 function renderList(){
   const all=allRowsOf(viewYm),N=40,find=q||filterCat;let rows=all;
-  if(filterCat)rows=rows.filter(r=>r.k==='out'&&(CAT[r.cat]?r.cat:'other')===filterCat);
+  if(filterCat)rows=rows.filter(r=>r.k==='out'&&(filterCat==='!extra'?isExtra(r):(CAT[r.cat]?r.cat:'other')===filterCat));
   if(q){const nq=enDigits(q).normalize('NFC');rows=rows.filter(r=>(r.k==='in'?creditLabel(r):r.note||'').normalize('NFC').toLowerCase().includes(nq)||String(r.amt).includes(nq))}
   $('listTools').classList.toggle('hide',all.length<=5&&!find);
   const cut=!allRows&&rows.length>N+5;
   $('listMore').classList.toggle('hide',!cut);$('listMore').textContent=t('showAll',{n:rows.length});
   $('list').innerHTML=rows.length?daysHTML(cut?rows.slice(0,N):rows,rows):`<div class="empty">${esc(t(all.length?'noMatch':'noEntries'))}</div>`;
+}
+
+/* ---------- yearly savings goal ---------- */
+function renderYear(){
+  const now=new Date(),y=now.getFullYear(),goal=+((settings.goals||{})[y])||0,cur=yearSaved(y,thisYm),prev=yearSaved(y-1),c=$('yearCard'),mt=hasData(thisYm)?totals(thisYm):null;
+  c.classList.remove('hide');
+  const prevLine=`<p class="yline mute">${esc(prev.any?t('yearPrev',{y:y-1,x:tk(prev.saved)}):t('yearPrevNone',{y:y-1}))}</p>`;
+  if(!goal){c.innerHTML=`<div class="hd"><h2>${esc(t('yearH',{y}))}</h2><button class="link" id="yGo">${esc(t('yearSet'))}</button></div><p class="yline">${esc(t('yearNoGoal'))}</p>${prevLine}`;
+    $('yGo').onclick=()=>{go('options');setTimeout(()=>$('sGoal').focus(),50)};return}
+  const s=cur.saved,p=Math.max(0,Math.min(100,s/goal*100));
+  const done=now.getMonth(),expect=goal*done/12,diff=s-expect,monthsLeft=12-done;
+  const behind=s<goal&&diff<0;
+  const line=s>=goal?t('yearDone'):done?t(diff>=0?'yearAhead':'yearBehind',{x:tk(Math.round(Math.abs(diff)/100)*100)}):'';
+  const need=s<goal?`<p class="yline mute">${esc(t('yearNeed',{n:monthsLeft,x:tk(Math.ceil((goal-s)/monthsLeft/100)*100)}))}</p>`:'';
+  c.innerHTML=`<h2>${esc(t('yearH',{y}))}</h2>
+   <div class="ybig"><b class="num" style="color:${s<0?'var(--neg)':'var(--ink)'}">${esc(tk(s))}</b><span class="num">/ ${esc(t('yearOf',{g:tk(goal)}))}</span></div>
+   <div class="ybar${behind?' behind':''}" role="img" aria-label="${esc(t('yearPct',{p:Math.round(p)}))}"><i style="width:${p.toFixed(1)}%"></i></div>
+   <p class="yline">${esc(t('yearPct',{p:Math.round(p)}))}${line?' · '+esc(line):''}</p>${mt&&mt.bal>0&&s<goal?`<p class="yline mute">${esc(t('yearRun',{m:ymName(thisYm),x:tk(mt.bal)}))}</p>`:''}${need}${prevLine}`;
+}
+/* ---------- weekly review ---------- */
+function weekItems(from,to){const out=[];for(const ym of Object.keys(months))for(const it of months[ym].items||[])if(it.at>=from&&it.at<to)out.push(it);return out}
+const shortDay=ds=>{const[y,m,d]=ds.split('-').map(Number);return d+' '+MONS[lang][m-1]};
+function renderWeek(){
+  const c=$('weekCard'),now=new Date(),ws=weekStart(now).getTime(),its=weekItems(ws,now.getTime()+1);
+  const spent=sum(its,x=>x.amt),ex=its.filter(isExtra),exT=sum(ex,x=>x.amt);
+  const last=Object.keys(reviews).sort().pop(),r=last&&reviews[last];
+  const fresh=r&&(Date.now()-(+r.at||0))<8*86400000;
+  const allEx=(M(viewYm).items||[]).some(isExtra);
+  let h=`<h2>${esc(t('weekH'))}${fresh&&r.from&&r.to?` <span class="mute" style="font-weight:400">· ${esc(t('weekOf',{a:shortDay(r.from),b:shortDay(r.to)}))}</span>`:''}</h2>`;
+  if(fresh){
+    h+=`<div class="wk"><div><span>${esc(t('kWeek'))}</span><b class="num">${esc(tk(r.spent))}</b></div><div class="gx"><span>${esc(t('kExtra'))}</span><b class="num">${esc(tk(r.extraTotal))}</b></div><div><span>${esc(t('kCount'))}</span><b class="num">${esc(String(+r.extraCount||0))}</b></div></div>`;
+    if(r.note)h+=`<p>${esc(r.note)}</p>`;
+    if(Array.isArray(r.tips)&&r.tips.length)h+=`<h3 style="font-size:16px;margin-top:4px">${esc(t('tipsH'))}</h3><ul class="adv">${r.tips.slice(0,4).map(a=>`<li><b><span>${esc(a.title)}</span>${+a.save?`<span class="num">${esc(tk(+a.save))}</span>`:''}</b>${esc(a.detail)}</li>`).join('')}</ul>`;
+  }else h+=`<p class="mute">${esc(t('weekNone'))}</p>`;
+  if(its.length)h+=`<p class="mute">${esc(t('weekLive',{x:tk(spent)}))}${ex.length?esc(t('weekLiveX',{x:tk(exT),n:ex.length})):''}</p>`;
+  if(PHONE&&sample&&its.length)h+=`<button class="btn-red" id="wAI">${esc(t('weekAI'))}</button>`;
+  if(allEx)h+=`<button id="wExtra">${esc(t('seeExtra'))}</button>`;
+  c.innerHTML=h;c.classList.remove('hide');
+  const b=$('wExtra');if(b)b.onclick=()=>{filterCat='!extra';$('catFilter').value='!extra';renderList();go('book')};
+  const a=$('wAI');if(a)a.onclick=weekAI;
+}
+/* phone edition: the user's own Gemini key does the Friday check the Claude agent does */
+async function weekAI(){
+  const b=$('wAI');if(!sample||!db)return;b.disabled=true;b.textContent=t('repWorking');
+  const now=new Date(),ws=weekStart(now),its=weekItems(ws.getTime(),now.getTime()+1);
+  try{
+    const r=await sample.json(`You review one week of spending for a family man in Bangladesh earning about ${tk(settings.salary)} a month. Write in ${t('aiLang')}.
+Items (BDT): ${JSON.stringify(its.map(x=>({id:x.id,amt:x.amt,cat:x.cat,note:x.note,day:dayStr(new Date(x.at)),mine:x.extraOk?'needed':x.extra&&x.extra.by==='me'?'extra':''})))}.
+Mark ONLY clearly avoidable items (impulse shopping, frequent eating out or snacks, splurges, duplicate subscriptions). Never mark rent, bills, health, education, household groceries, family, charity or work unless obviously a luxury. Never mark items where mine is "needed". When unsure, do not mark.
+Return ONLY JSON {"extra":[{"id":"...","why":"short reason, max 50 characters"}],"note":"1-2 warm sentences about the week with amounts","tips":[2 or 3 {"title":"short","detail":"1 sentence","save":BDT number}]}`,{modelTier:'default'});
+    const ids=new Set(its.map(x=>x.id)),marks={};for(const e of (r&&r.extra)||[])if(ids.has(e.id))marks[e.id]=String(e.why||'').slice(0,60);
+    for(const ym of Object.keys(months)){const hit=(months[ym].items||[]).some(x=>marks[x.id]!==undefined&&!x.extraOk&&!(x.extra&&x.extra.by==='me'));
+      if(hit)await saveMonth(ym,m=>{for(const x of m.items)if(marks[x.id]!==undefined&&!x.extraOk&&!(x.extra&&x.extra.by==='me'))x.extra={by:'agent',why:marks[x.id],at:Date.now()}})}
+    const all=weekItems(ws.getTime(),now.getTime()+1),ex=all.filter(isExtra),fri=new Date(ws);fri.setDate(fri.getDate()+6);
+    await db.doc('reviews/'+dayStr(fri)).set({from:dayStr(ws),to:dayStr(fri),spent:sum(all,x=>x.amt),count:all.length,extraTotal:sum(ex,x=>x.amt),extraCount:ex.length,
+      note:String(r&&r.note||''),tips:((r&&r.tips)||[]).slice(0,3).map(a=>({title:String(a.title||''),detail:String(a.detail||''),save:Math.round(+a.save||0)})),lang,at:Date.now(),by:'app'});
+    toast(t('weekDone',{n:ex.length}));
+  }catch(e){if(e&&e.code==='not_granted')sample=null;toast(t('sixFail'))}
+  render();
 }
 
 /* ---------- month report ---------- */
@@ -538,7 +608,7 @@ async function buildPdf(ym){
    ${r.nextMonthGoal?`<p data-b><b>${esc(t('goalH'))}:</b> ${esc(r.nextMonthGoal)}</p>`:''}
    <h3 data-b style="margin:18px 0 8px">${esc(t('allTx'))}</h3>
    <table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#a4161a;color:#fff"><th style="text-align:left;padding:6px">${esc(t('thDate'))}</th><th style="text-align:left;padding:6px">${esc(t('note'))}</th><th style="text-align:left;padding:6px">${esc(t('category'))}</th><th style="text-align:right;padding:6px">${esc(t('amount'))}</th></tr>
-   ${[...(m.credits||[]).map(x=>({...x,k:'in'})),...(m.items||[])].sort((a,b)=>a.at-b.at).map(x=>{const d=new Date(x.at),isIn=x.k==='in';return `<tr data-b style="border-bottom:1px solid #eee"><td style="padding:5px 6px">${d.getDate()} ${esc(MON[lang][d.getMonth()])}, ${esc(fmtTime(x.at))}</td><td style="padding:5px 6px">${esc(isIn?creditLabel(x):x.note)}</td><td style="padding:5px 6px">${esc(isIn?t('incomeCat'):cname(x.cat))}</td><td style="padding:5px 6px;text-align:right">${isIn?(x.amt<0?'':'+')+esc(tk(x.amt)):'−'+esc(tk(x.amt))}</td></tr>`}).join('')}</table>
+   ${[...(m.credits||[]).map(x=>({...x,k:'in'})),...(m.items||[])].sort((a,b)=>a.at-b.at).map(x=>{const d=new Date(x.at),isIn=x.k==='in';const ex=!isIn&&isExtra(x);return `<tr data-b style="border-bottom:1px solid #eee${ex?';background:#fdf1d6':''}"><td style="padding:5px 6px">${d.getDate()} ${esc(MON[lang][d.getMonth()])}, ${esc(fmtTime(x.at))}</td><td style="padding:5px 6px">${ex?'⚑ ':''}${esc(isIn?creditLabel(x):x.note)}</td><td style="padding:5px 6px">${esc(isIn?t('incomeCat'):cname(x.cat))}</td><td style="padding:5px 6px;text-align:right">${isIn?(x.amt<0?'':'+')+esc(tk(x.amt)):'−'+esc(tk(x.amt))}</td></tr>`}).join('')}</table>
    <p style="color:#6f6265;font-size:12px;margin-top:16px">${esc(t('made'))}: ${esc(new Date().toLocaleString('en-GB'))}</p></div></div>`;
   if(document.fonts)await document.fonts.ready;
   const root=w.firstElementChild,y0=root.getBoundingClientRect().top;
@@ -620,6 +690,7 @@ const loadT=setTimeout(()=>{dbNote=t('slow');status(dbNote)},10000);
   if(!db){clearTimeout(loadT);dbNote=t('noDb');ready=seen=true;render();return}
   db.doc('app/settings').onSnapshot(s=>{if(!s.metadata.fromCache)settingsReady=true;if(!s.exists)return;settings={...settings,...s.data()};
     if(settings.lang&&settings.lang!==lang)setLang(settings.lang,false);if(view!=='options')paintSettings();else paintIdentity();render()},()=>{});
+  db.collection('reviews').onSnapshot(snap=>{const n={};for(const d of snap.docs)n[d.id]=d.data();reviews=n;if(seen)render()},()=>{});
   db.collection('months').onSnapshot(snap=>{
     if(!snap.metadata.fromCache){clearTimeout(loadT);if(!dirty.size)dbNote=''}
     const next={};for(const d of snap.docs)next[d.id]=clone(d.data());
