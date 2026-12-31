@@ -264,10 +264,16 @@ $('micBtn').onclick=()=>{
 };
 
 /* ---------- credit ---------- */
+/* salary can come in parts: after the first credit, "add more" opens the same card for the rest, a bonus or other income */
+let moreOpen=false;
+function setMore(on){moreOpen=on;$('creditAmt').value='';$('creditNote').value='';render();if(on){$('creditAmt').focus()}}
+$('moreCredit').onclick=()=>setMore(true);$('creditX').onclick=()=>setMore(false);
 $('creditBtn').onclick=()=>{
   const amt=Math.round(+$('creditAmt').value||0);if(amt<=0){$('creditAmt').focus();return}
   if(!ready){toast(t('loading'));return}
-  saveMonth(viewYm,m=>{m.credits.push({id:uid(),amt,note:t('salary'),at:stampFor(viewYm,0)})});
+  const note=moreOpen&&$('creditNote').value.trim()||t('salary');
+  saveMonth(viewYm,m=>{m.credits.push({id:uid(),amt,note,at:stampFor(viewYm,0)})});
+  if(moreOpen)setMore(false);
   toast(t('creditToast',{m:ymName(viewYm),x:tk(amt)}));
 };
 
@@ -418,9 +424,12 @@ function render(){
   const low=hasAny&&T.bal<=settings.warnAt&&!m.closed,danger=low&&T.bal<=settings.dangerAt;
   $('meterBox').classList.toggle('low',low);$('warn').classList.toggle('hide',!low);$('warn').classList.toggle('danger',danger);
   $('warn').textContent=T.bal<=0?t('warn0'):danger?t('danger',{b:tk(T.bal),d:tk(settings.dangerAt)}):t('warn',{b:tk(T.bal),w:tk(settings.warnAt)});
-  $('creditCard').classList.toggle('hide',hasSalary||!!m.closed);
-  $('creditTitle').textContent=t('creditTitle',{m:ymName(ym)});
-  if(!$('creditAmt').value&&document.activeElement!==$('creditAmt'))$('creditAmt').value=settings.salary;
+  const more=moreOpen&&hasSalary&&!m.closed;
+  $('creditCard').classList.toggle('hide',(hasSalary&&!more)||!!m.closed);
+  $('moreCredit').classList.toggle('hide',!hasSalary||!!m.closed||more||!isNow);
+  for(const id of ['creditX','creditNote','moreHint'])$(id).classList.toggle('hide',!more);
+  $('creditTitle').textContent=more?t('moreTitle',{m:ymName(ym)}):t('creditTitle',{m:ymName(ym)});
+  if(!more&&!$('creditAmt').value&&document.activeElement!==$('creditAmt'))$('creditAmt').value=settings.salary;
   const cc=(m.credits||[]).find(c=>c.carry);
   $('carryInfo').classList.toggle('hide',!cc);
   if(cc)$('carryInfo').textContent=cc.amt>=0?t('carryInfoP',{x:tk(cc.amt),p:ymName(cc.from||prevYm(ym))}):t('carryInfoM',{x:tk(-cc.amt),p:ymName(cc.from||prevYm(ym))});
